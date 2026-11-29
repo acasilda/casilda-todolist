@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple, responsive task manager with filters and local storage.">
+  <title>TaskFlow — To-Do List</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="brand-mark" aria-hidden="true">✓</div>
+      <div>
+        <p class="eyebrow">YOUR PERSONAL WORKSPACE</p>
+        <h1>TaskFlow</h1>
+        <p class="subtitle">Make room for what matters.</p>
+      </div>
+    </header>
+
+    <section class="summary" aria-label="Task summary">
+      <div class="summary-card">
+        <span class="summary-label">Total tasks</span>
+        <strong id="total-count">0</strong>
+      </div>
+      <div class="summary-card">
+        <span class="summary-label">Active</span>
+        <strong id="active-count">0</strong>
+      </div>
+      <div class="summary-card">
+        <span class="summary-label">Completed</span>
+        <strong id="completed-count">0</strong>
+      </div>
+    </section>
+
+    <section class="task-panel" aria-labelledby="list-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">PLAN YOUR DAY</p>
+          <h2 id="list-heading">My tasks</h2>
+        </div>
+        <span class="today-chip" id="today-label"></span>
+      </div>
+
+      <form id="task-form" class="task-form">
+        <label class="sr-only" for="task-input">New task</label>
+        <input id="task-input" name="task" type="text" maxlength="120"
+               placeholder="What needs to get done?" autocomplete="off" required>
+        <button class="primary-btn" id="submit-btn" type="submit">＋ Add task</button>
+      </form>
+      <p class="form-hint" id="form-hint">Press Enter to add a task.</p>
+
+      <div class="list-toolbar">
+        <div class="filters" role="group" aria-label="Filter tasks">
+          <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-btn" type="button" data-filter="active" aria-pressed="false">Active</button>
+          <button class="filter-btn" type="button" data-filter="completed" aria-pressed="false">Completed</button>
+        </div>
+        <button id="clear-completed" class="text-btn" type="button">Clear completed</button>
+      </div>
+
+      <ul id="task-list" class="task-list" aria-live="polite"></ul>
+      <div id="empty-state" class="empty-state">
+        <div class="empty-icon" aria-hidden="true">✦</div>
+        <h3 id="empty-title">A fresh start</h3>
+        <p id="empty-description">Add your first task above and make today count.</p>
+      </div>
+      <footer class="panel-footer">
+        <span id="task-count">0 tasks left</span>
+        <span><span class="storage-dot"></span> Saved on this device</span>
+      </footer>
+    </section>
+    <p class="page-note">Your tasks stay in this browser using local storage.</p>
+  </main>
+</body>
+</html>
